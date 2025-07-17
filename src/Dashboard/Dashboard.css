@@ -1,0 +1,46 @@
+.sidebar {
+  background-color: #f8f9fa;
+  border-right: 1px solid #dee2e6;
+
+}
+
+.sidebar a {
+  color: white;
+}
+
+.bg {
+  background-color: #001f3f;
+  font-size: 1.25rem;
+}
+
+/* .bg : hover{
+  
+} */
+.sidebar a:hover {
+  background-color: #E6E6FA;
+}
+
+.btnDiv {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  padding: 0 2rem 1rem 2rem;
+  border-radius: 5px;
+}
+
+.statusBtn {
+  border-color: #001f3f;
+  width: 120px;
+  color: #001f3f;
+}
+
+.statusBtn:hover {
+  background-color: #001f3f;
+  color: white;
+}
+
+.statusBtn:active {
+  background-color: #001f3f;
+  color: white;
+}

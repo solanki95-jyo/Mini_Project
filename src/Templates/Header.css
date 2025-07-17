@@ -1,0 +1,49 @@
+.nav-link {
+    font-weight: 500;
+    transition: color 0.3s; 
+    color: white; 
+}
+
+.nav-link:hover {
+    color: #f8f9fa;
+     
+}
+
+.nav-link:visited {
+    color: white; 
+}
+
+.nav-link:active {
+    color: white; 
+}
+
+
+.nav-link:hover:visited {
+    color: #00bcd4; 
+}
+
+.navbar-brand {
+    font-size: 30px;
+    color: #ffffff; 
+}
+
+.hb {
+    background-color: #001f3f; 
+    color: #ffffff; 
+} 
+
+.navbar {
+    padding: 1rem; 
+}
+
+.navbar-toggler {
+    border-color: #ffffff; 
+}
+
+.navbar-toggler-icon {
+    background-color: #ffffff; 
+}
+
+.navbar.shadow-sm {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+}
