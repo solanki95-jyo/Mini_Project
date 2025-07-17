@@ -90,7 +90,7 @@ const Step2 = ({ nextStep, prevStep }) => {
     <>
       <h2>Contact Details</h2>
       <div className="mb-3">
-    <label className="form-label">Customer Name:</label>
+    <label className="form-label">Customer Mobile No:</label>
     <input type="text" className="form-control" {...register("customerName")} />
   </div>
   <div className="mb-3">
