@@ -33,7 +33,10 @@ function Dashboard() {
     ],
     OE: [
       { path: "enquiries", element: <Enquiries /> }
-    ]
+    ],
+    CM:[
+      {path:"verifieddata",element:<AllVerifiedApplications/>}
+    ]
   }
 
   useEffect(() => { console.log(userType) });

@@ -21,7 +21,10 @@ function SideNav() {
     ],
     OE : [
       {to:"/dashboard/enquiries",name:"Enquiries"}
-    ]
+    ],
+    CM:[
+      {to:"/dashboard/verifieddata",name:"AllVerifiedApplications"}
+        ]
   };
 
   return (
