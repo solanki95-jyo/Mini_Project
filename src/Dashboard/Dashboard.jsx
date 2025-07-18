@@ -37,11 +37,18 @@ function Dashboard() {
       { path: "enquiries", element: <Enquiries /> }
     ],
 
+
     AH: [
   { path: "loanDisbursement", element: <LoanDisbursement /> } 
 
 ]
 }
+
+    CM:[
+      {path:"verifieddata",element:<AllVerifiedApplications/>}
+    ]
+  }
+
 
   useEffect(() => { console.log(userType) });
 
