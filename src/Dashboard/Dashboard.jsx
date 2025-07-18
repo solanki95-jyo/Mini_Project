@@ -13,6 +13,8 @@ import UpdateEnquiry from "../Modules/CRM/UpdateEnquiry"
 import Enquiries from "../Modules/OE/Enquiries"
 import ApplyLoan from "../Modules/CRM/ApplyLoan"
 import ApprovedEnquiries from '../Modules/CRM/ApprovedEnquiries';
+import LoanApplications from '../Modules/OE/LoanApplications';
+import ViewApplication from '../Modules/OE/ViewApplication';
 function Dashboard() {
 
   const { userType } = JSON.parse(localStorage.getItem("data"));
@@ -32,7 +34,9 @@ function Dashboard() {
       {path:"approvedEnquiries",element:<ApprovedEnquiries/>}
     ],
     OE: [
-      { path: "enquiries", element: <Enquiries /> }
+      { path: "enquiries", element: <Enquiries /> },
+      { path: "loanApplications", element: <LoanApplications /> },
+      { path: "viewApplication", element: <ViewApplication /> }
     ]
   }
 
