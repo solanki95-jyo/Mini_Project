@@ -20,7 +20,11 @@ function SideNav() {
       {to:"/dashboard/approvedEnquiries",name:"Approved Enquirires"}
     ],
     OE : [
-      {to:"/dashboard/enquiries",name:"Enquiries"}
+
+      {to:"/dashboard/enquiries",name:"Enquiries"},
+      {to:"/dashboard/loanApplications",name:"Loan Applications"}
+    ]
+
     ],
 
     
@@ -31,8 +35,7 @@ function SideNav() {
 
     CM:[
       {to:"/dashboard/verifieddata",name:"AllVerifiedApplications"}
-        ]
-
+      
   };
 
   return (
