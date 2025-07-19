@@ -14,7 +14,7 @@ function LoanDisbursement() {
 
   const fetchAcceptedSanctionLetters = async () => {
     try {
-      const response = await fetch("http://localhost:7777/ah/getalldata");
+      const response = await fetch("http://localhost:7777/getalldata");
 
       if (!response.ok) {
         throw new Error("Failed to fetch sanction letters");
@@ -22,11 +22,10 @@ function LoanDisbursement() {
 
       const data = await response.json();
 
-      // ✅ Only filter status === "Accepted" (case-insensitive)
+      // ✅ Filter only accepted letters
       const acceptedLetters = data.filter(
         (letter) =>
-          letter.status &&
-          letter.status.toLowerCase() === "accepted"
+          letter.status && letter.status.toLowerCase() === "accepted"
       );
 
       setSanctionLetters(acceptedLetters);
@@ -37,16 +36,57 @@ function LoanDisbursement() {
     }
   };
 
-  const handleDisbursement = (sanctionId) => {
-    setMessage(`Loan Disbursed for Sanction ID: ${sanctionId}`);
+  // 🔁 Disburse loan and update UI
+  const handleDisbursement = async (sanctionId, customerId) => {
+    try {
+      setMessage("");
+      setError("");
 
-    const updatedLetters = sanctionLetters.map((letter) =>
-      letter.sanctionId === sanctionId
-        ? { ...letter, isDisbursed: true }
-        : letter
-    );
+      const response = await fetch(`http://localhost:7777/loanDisburse/${sanctionId}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sanctionId }),
+      });
 
-    setSanctionLetters(updatedLetters);
+      if (!response.ok) {
+        throw new Error("Loan disbursement failed");
+      }
+
+      const updatedLetters = sanctionLetters.map((letter) =>
+        letter.sanctionId === sanctionId
+          ? { ...letter, isDisbursed: true }
+          : letter
+      );
+
+      setSanctionLetters(updatedLetters);
+      setMessage(`Loan Disbursed for Sanction ID: ${sanctionId}`);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  // 🔁 Generate ledger and show result
+  const handleGenerateLedger = async (sanctionId, customerId) => {
+    try {
+      setMessage("");
+      setError("");
+
+      const response = await fetch(
+        `http://localhost:7777/generateLedger/${sanctionId}`,
+        {
+          method: "POST",
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Ledger generation failed");
+      }
+
+      const result = await response.text();
+      setMessage(`Ledger generated for Customer ID ${customerId}: ${result}`);
+    } catch (err) {
+      setError(err.message);
+    }
   };
 
   return (
@@ -55,6 +95,7 @@ function LoanDisbursement() {
 
       {message && <Alert variant="info">{message}</Alert>}
       {error && <Alert variant="danger">{error}</Alert>}
+
       {loading ? (
         <div className="text-center">
           <Spinner animation="border" />
@@ -66,16 +107,17 @@ function LoanDisbursement() {
         <Table striped bordered hover>
           <thead>
             <tr>
-              <th>Customer ID</th>
+              <th>Sanction ID</th>
               <th>Applicant Name</th>
               <th>Status</th>
               <th>Loan Disburse</th>
+              <th>Generate Ledger</th>
             </tr>
           </thead>
           <tbody>
             {sanctionLetters.map((letter) => (
               <tr key={letter.sanctionId}>
-                <td>{letter.customerId}</td>
+                <td>{letter.sanctionId}</td>
                 <td>{letter.applicantName}</td>
                 <td>{letter.status}</td>
                 <td>
@@ -86,11 +128,23 @@ function LoanDisbursement() {
                   ) : (
                     <Button
                       variant="success"
-                      onClick={() => handleDisbursement(letter.sanctionId)}
+                      onClick={() =>
+                        handleDisbursement(letter.sanctionId, letter.customerId)
+                      }
                     >
                       Pay
                     </Button>
                   )}
+                </td>
+                <td>
+                  <Button
+                    variant="info"
+                    onClick={() =>
+                      handleGenerateLedger(letter.sanctionId, letter.customerId)
+                    }
+                  >
+                    Generate
+                  </Button>
                 </td>
               </tr>
             ))}

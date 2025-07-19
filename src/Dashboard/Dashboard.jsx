@@ -19,6 +19,8 @@ import ViewApplication from '../Modules/OE/ViewApplication';
 
 import LoanDisbursement from "../Modules/AH/LoanDisbursement";
 
+import AllVerifiedApplications from '../Modules/CM/AllVerifiedApplications';
+
 function Dashboard() {
 
   const { userType } = JSON.parse(localStorage.getItem("data"));
@@ -42,17 +44,12 @@ function Dashboard() {
       { path: "enquiries", element: <Enquiries /> },
       { path: "loanApplications", element: <LoanApplications /> },
       { path: "viewApplication", element: <ViewApplication /> }
-    ]
-
-     
     ],
-
-
     AH: [
   { path: "loanDisbursement", element: <LoanDisbursement /> } 
 
 ]
-}
+,
 
     CM:[
       {path:"verifieddata",element:<AllVerifiedApplications/>}
