@@ -18,8 +18,8 @@ function Enquiries() {
       });
   }
 
-  function checkCibil(id) {
-    axios.put("http://localhost:3333/checkcibil/" + id)
+  function checkCibil(customerId) {
+    axios.put("http://localhost:3333/checkcibil/" + customerId)
       .then((res) => {
         console.log(res.data);
         if (res.status === 200) {

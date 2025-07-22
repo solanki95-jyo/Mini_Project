@@ -123,12 +123,14 @@ function Login() {
               onChange={(e) => setUserType(e.target.value)}
               required
             >
+
               <option value="">Select user type</option>
               <option value="Relational_Executive">Relational Executive</option>
               <option value="Operational_Executive">Operational Executive</option>
               <option value="Credit_Manager">Credit Manager</option>
               <option value="Account_Head">Account Head</option>
               <option value="Admin">Admin</option>
+
             </select>
           </div>
 
