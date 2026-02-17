@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import axios from 'axios';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import { BsCheckCircleFill, BsXCircleFill } from 'react-icons/bs';
+//import { BsCheckCircleFill, BsXCircleFill } from 'react-icons/bs';
 
 const AddEmployee = () => {
   const EmployeeType = {
